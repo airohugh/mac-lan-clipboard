@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain versions
+        run: |
+          sw_vers
+          swiftc --version
+
+      - name: Build release binary and run Swift unit tests
+        env:
+          OUT_DIR: ${{ runner.temp }}/lan-clipboard-build
+        run: bash scripts/build_and_test.sh all
+
+      - name: Verify shell script syntax
+        run: |
+          for f in deploy/install.sh deploy/rollback.sh scripts/acceptance.sh scripts/build_and_test.sh; do
+            bash -n "$f"
+          done
+
+      - name: Verify Python example syntax
+        run: python3 -m py_compile examples/task_pause_integration.py
+
+      - name: Negative check — invalid config fails with non-zero exit
+        env:
+          LAN_CLIPBOARD_CONFIG: ${{ runner.temp }}/nonexistent-config.json
+          OUT_DIR: ${{ runner.temp }}/lan-clipboard-build
+        run: |
+          if "$OUT_DIR/lan-clipboard" status; then
+            echo "ERROR: expected status to fail with missing config" >&2
+            exit 1
+          fi
+          echo "Expected failure confirmed."

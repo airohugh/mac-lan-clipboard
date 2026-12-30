@@ -1,0 +1,23 @@
+{
+  "role": "initiator",
+  "mode": "lan_only",
+  "peer_tailscale_ip": "<PEER_TAILSCALE_IP>",
+  "peer_user": "<PEER_USERNAME>",
+  "identity_file": "/Users/<YOUR_USERNAME>/.ssh/id_ed25519",
+  "known_hosts_file": "/Users/<YOUR_USERNAME>/.ssh/known_hosts",
+  "host_key_alias": "responder",
+  "trusted_lan_cidrs": ["192.0.2.0/24"],
+  "remote_bin": "/Users/<PEER_USERNAME>/bin/lan-clipboard",
+  "allow_remote_default_min": 120,
+  "allow_remote_max_min": 480,
+  "poll_ms": 250,
+  "stable_delay_ms": 250,
+  "max_text_mb": 10,
+  "max_image_mb": 50,
+  "max_file_mb": 100,
+  "max_file_count": 200,
+  "downloads_subdir": "Downloads/lan-clipboard",
+  "max_dir_mb": 500,
+  "min_free_disk_gb": 5,
+  "support_subdir": "Library/Application Support/lan-clipboard"
+}
